@@ -525,11 +525,6 @@ body.intro { overflow: hidden; }
 .env.open .env-letter { top: -130%; bottom: 28%; z-index: 4; transition: top 0.5s 0.4s, bottom 0.5s 0.4s, z-index 0s 0.65s; }
 .env > .env-seal { left: 50%; top: 57%; right: auto; bottom: auto; width: 72px; height: 72px; margin: -36px 0 0 -36px; z-index: 3; transition: opacity 0.3s; }
 .env.open > .env-seal { opacity: 0; }
-.reader { position: fixed; inset: 0; z-index: 999; display: flex; overflow: auto; padding: 12px; box-sizing: border-box; background: rgba(0,0,0,0.8); visibility: hidden; cursor: pointer; }
-.reader.show { visibility: visible; }
-.reader > .reader-paper { margin: auto; width: 100%; max-width: 460px; min-height: 0; height: auto; padding: 14px 18px; color: #5a2a1c; text-align: center; transform-origin: center; }
-.reader-paper b { font-size: 1.45em; }
-.reader-paper p { margin: 0.35em 0; }
 .env-paper em { display: block; text-align: right; color: #96141f; font-weight: 700; margin-top: 4px; }
 </style>
 </head>
@@ -1219,23 +1214,6 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeStars
     modal.appendChild(ehold);
     const env = ehold.querySelector(".env");
     let eDrag = null;
-    // chạm vào thư để xem to cả bức, chạm lần nữa để đóng
-    const reader = document.createElement("div");
-    reader.className = "reader";
-    reader.innerHTML = '<div class="env-paper reader-paper">' + env.querySelector(".env-paper").innerHTML + '</div>';
-    document.body.appendChild(reader);
-    const sheet = reader.firstChild;
-    env.querySelector(".env-letter").addEventListener("click", () => {
-        if (!env.classList.contains("open")) return;
-        reader.classList.add("show");
-        // thu nhỏ chữ cho tới khi cả bức thư vừa một màn hình
-        let size = 21;
-        sheet.style.fontSize = size + "px";
-        while (size > 12 && sheet.offsetHeight > reader.clientHeight - 24) sheet.style.fontSize = (size -= 0.5) + "px";
-    });
-    reader.addEventListener("click", e => { e.stopPropagation(); reader.classList.remove("show"); });
-    document.getElementById("giftClose").addEventListener("click", () => reader.classList.remove("show"));
-    document.addEventListener("keydown", e => { if (e.key === "Escape") reader.classList.remove("show"); });
     const eDown = () => {
         ehold.classList.remove("show");
         env.classList.remove("open", "folded");
